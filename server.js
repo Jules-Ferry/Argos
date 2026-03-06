@@ -14,8 +14,8 @@ const database = require("./modules/database")
 
 database.initialize()
 
-const routes = loader.getRecursiveFiles(path.join(__dirname, "routes"))
-const schemas = loader.getRecursiveFiles(path.join(__dirname, "schemas"))
+const routes = loader.getRecursiveFiles(path.join(process.cwd(), "routes"))
+const schemas = loader.getRecursiveFiles(path.join(process.cwd(), "schemas"))
 
 const schemaRegistry = {}
 
@@ -40,13 +40,15 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
 app.set("trust proxy", true)
+app.set("view engine", "ejs")
+app.set("views", path.join(process.cwd(), "static"))
 
 logger.log("Initializing routes", ["WEB", "yellow"])
 
 for (const schemaFile of schemas) {
     try {
         const schemaConfig = require(schemaFile)
-        const routePath = loader.computeRoutePath(path.join(__dirname, "schemas"), schemaFile)
+        const routePath = loader.computeRoutePath(path.join(process.cwd(), "schemas"), schemaFile)
         schemaRegistry[routePath] = schemaConfig
 
         logger.log(`${routePath.cyan.bold} schema loaded in memory`, ["WEB", "yellow"])
@@ -130,7 +132,7 @@ app.all(/.*/, (req, res, next) => {
 for (const route of routes) {
     try {
         const router = require(route)
-        const routePath = loader.computeRoutePath(path.join(__dirname, "routes"), route)
+        const routePath = loader.computeRoutePath(path.join(process.cwd(), "routes"), route)
         if (router.stack) {
             for (const layer of router.stack) {
                 if (layer.route && layer.route.methods) {

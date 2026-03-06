@@ -5,6 +5,7 @@ if (navButtons) {
         button.addEventListener("click", () => {
             const page = button.getAttribute("page")
             if (page) {
+                console.log("page")
                 window.location.href = page
             }
         })

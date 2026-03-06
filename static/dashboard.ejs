@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/common.css">
+    <link rel="stylesheet" href="./assets/css/dashboard.css">
+    <title></title>
+</head>
+<body>
+    <main>
+        <nav>
+            <img src="./assets/img/quzah_dark.png" alt="Logo">
+            <section class="buttons">
+                <% if (hasPermission("users.manage")) { %>
+                <button frame="users">
+                    <i class="fas fa-users"></i>
+                </button>
+                <% } %>
+                <% if (hasPermission("applications.self.manage")) { %>
+                <button frame="users">
+                    <i class="fas fa-fingerprint"></i>
+                </button>
+                <% } %>
+            </section>
+
+            <button class="logout">
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </button>
+        </nav>
+        <article class="frame">
+            <h2>
+                Bienvenue <span class="quzah"><%= profile.username %></span>
+            </h2>
+        </article>
+    </main>
+    <script src="./assets/js/common.js"></script>
+    <script src="./assets/js/dashboard.js"></script>
+
+</body>
+</html>

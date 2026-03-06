@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs")
 const userRepository = require("../repositories/userRepository")
+const permissionsRepository = require("../repositories/permissionsRepository")
 const jwt = require("jsonwebtoken")
 const { DefaultError } = require("../errors/errors")
 
@@ -19,7 +20,7 @@ async function register({ username, password }) {
     try {
         const hashedPassword = await bcrypt.hash(password, 10)
         const result = userRepository.registerUser(username, hashedPassword)
-
+        
         return {
             status: 200,
             data: result
@@ -73,12 +74,17 @@ async function isLogged(req, res, next) {
     }
 
     if (!token) {
-        throw new DefaultError(401, "Missing token.", "Token not found in cookie and auth header", "MissingTokenException")
+        if (req.accepts("html")) {
+            return res.redirect("/login")
+        }
+
+        return next(new DefaultError(401, "Missing token.", "Token not found in cookie and auth header", "MissingTokenException"))
     }
 
     try {
         const decoded = await loginWithToken({ token })
         req.user = decoded
+        req.user.permissions = await permissionsRepository.listUserPermissions(decoded.id).permissions
         
         return next() 
     } catch (error) {
@@ -102,7 +108,7 @@ async function isNotLogged(req, res, next) {
     try {
         await loginWithToken({ token })
         
-        if (req.accepts('html')) {
+        if (req.accepts("html")) {
             return res.redirect("/dashboard")
         }
 

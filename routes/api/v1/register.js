@@ -5,6 +5,7 @@ const userService = require("../../../services/userService")
 router.post("/", userService.isNotLogged, async (req, res) => {
     const { username, password } = req.body
     const registerResult = await userService.register({ username, password })
+    await permissionService.setDefaultPermission(username)
     return res.status(200).json({
         code: registerResult.status,
         message: "User successfully registered"

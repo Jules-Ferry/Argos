@@ -1,0 +1,31 @@
+article.frame.form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+article.frame.form > form {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    background-color: #1b2131;
+    width: min-content;
+    padding: 17px 37px 17px 37px;
+    border-radius: 5px;
+    border: 1px solid #0e111a;
+}
+
+article.frame.form > form > input:last-of-type {
+    margin-bottom: 20px;
+}
+
+article.frame.form > form > h2 {
+    font-weight: 500;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+article.frame.form > form > button {
+    margin-left: auto;
+}

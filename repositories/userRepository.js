@@ -8,7 +8,6 @@ function registerUser(username, password) {
         stmt.run(username, password)
         return { status: 200 }
     } catch (error) {
-        console.log(error)
         throw new DefaultError(500, "Please contact an administrator", "SQLite", "InternalServerErrorException")
     }
 }
